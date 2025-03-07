@@ -1,0 +1,53 @@
+include:
+ - local: "ci-variables.yml"
+
+stages:
+  - build
+  - package
+
+variables:
+  IMAGE_VER: "6.5.1"
+
+.versions:
+  parallel:
+    matrix:
+      - VERSION: ["1.3.9", "1.4.6"]
+
+.schemes:
+  parallel:
+    matrix:
+      - VERSION: ["1.3.9", "1.4.6"]
+        ENVIRONMENT: ["debian-bullseye-slim", "debian-bookworm-slim", "ubuntu-20.04", "fedora-latest", "windows-ltsc2019"]     
+
+build:
+  stage: build
+  tags:
+    - conan
+  extends:
+    - .schemes
+  image: ${DOCKER_REGISTRY}/hs-conan-${ENVIRONMENT}:${IMAGE_VER}
+  before_script:
+    - conan profile detect --force
+  script:
+    - > 
+     conan create . 
+     --version=${VERSION} 
+     --build=missing 
+     -s:h compiler.cppstd=17 
+     -s:b compiler.cppstd=17 
+
+upload:
+  stage: package
+  dependencies: []
+  tags:
+    - conan
+  extends:
+    - .versions
+  before_script:
+    - conan remote add upload_repo ${CONAN_REMOTE}
+    - conan profile detect --force
+  script:
+    - conan create . --version=${VERSION} --user=hahn-schickard --channel=stable --build=missing -s:h compiler.cppstd=17 -s:b compiler.cppstd=17
+    - conan upload -r upload_repo --confirm ${PROJECT_NAME}/${VERSION}@hahn-schickard/stable
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^Release_v/'
