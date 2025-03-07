@@ -55,6 +55,8 @@ build:windows:
     - .versions
     - .build
   image: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
+  variables: 
+    THREAD_SAFE: "Threadsafe"
 
 upload:
   stage: package
