@@ -1,9 +1,11 @@
-include:
- - local: "ci-variables.yml"
-
 stages:
   - build
   - package
+
+default:
+  hooks:
+    pre_get_sources_script:
+      - git config --global core.longpaths true # ensure windows longpaths is true
 
 variables:
   IMAGE_VER: "6.5.1"

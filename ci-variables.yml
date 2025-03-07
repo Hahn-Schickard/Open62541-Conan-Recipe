@@ -1,4 +1,0 @@
-variables:
- CONAN_HOME: "${CI_PROJECT_DIR}/.conan2"
- PROJECT_NAME: "mireo-mqtt"
- VERSION: "1.0.1"
