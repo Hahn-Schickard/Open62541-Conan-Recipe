@@ -14,7 +14,7 @@ The same as [conan-center-index/open62541 8dbbe99 commit](https://github.com/con
 
 ```txt
 [requires]
-open62541/1.3.9@hahn-schickard/stable
+open62541/1.3.15@hahn-schickard/stable
 [generators]
 CMakeDeps
 CMakeToolchain
@@ -34,7 +34,7 @@ class ExampleRecipe(ConanFile):
     generators = "CMakeDeps", "CMakeToolchain"
 
     def requirements(self):
-        self.requires("open62541/1.3.9@hahn-schickard/stable")
+        self.requires("open62541/1.3.15@hahn-schickard/stable")
 
     def layout(self):
         cmake_layout(self)
