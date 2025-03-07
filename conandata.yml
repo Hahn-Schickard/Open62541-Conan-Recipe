@@ -28,6 +28,9 @@ patches:
     - patch_file: "patches/0001-disable-sanitizers-1_4_10.patch"
       patch_description: "Disable static code analysis"
       patch_type: "conan"
+    - patch_file: "patches/0002-fix-ua-services-method-async.patch"
+      patch_description: "Fixes call to async functions when multithreading is disabled"
+      patch_type: "official"
   "1.4.6":
     - patch_file: "patches/0001-disable-sanitizers-1_4_x.patch"
       patch_description: "Disable static code analysis"
