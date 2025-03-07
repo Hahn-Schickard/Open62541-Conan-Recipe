@@ -1,4 +1,4 @@
-# mireo async_mqtt conan package
+# open62541 conan package
 
 This repository is a fork of [conan-center-index/open62541](https://github.com/conan-io/conan-center-index/tree/master/recipes/open62541) package.
 It creates a custom conan package for use within Hahn-Schickard artifactory.
