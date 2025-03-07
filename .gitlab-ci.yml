@@ -17,16 +17,13 @@ variables:
   parallel:
     matrix:
       - VERSION: ["1.3.9", "1.4.6"]
-        ENVIRONMENT: ["debian-bullseye-slim", "debian-bookworm-slim", "ubuntu-20.04", "fedora-latest", "windows-ltsc2019"]     
+        ENVIRONMENT: ["debian-bullseye-slim", "debian-bookworm-slim", "ubuntu-20.04", "fedora-latest"]     
 
-build:
+.build:
   stage: build
   tags:
     - conan
-  extends:
-    - .schemes
-  image: ${DOCKER_REGISTRY}/hs-conan-${ENVIRONMENT}:${IMAGE_VER}
-  before_script:
+   before_script:
     - conan profile detect --force
   script:
     - > 
@@ -35,6 +32,25 @@ build:
      --build=missing 
      -s:h compiler.cppstd=17 
      -s:b compiler.cppstd=17 
+     -o shared=True
+     -o cpp_compatible=True
+     -o multithreading="Threadsafe"
+
+build:linux: 
+  extends:
+  extends:
+    - .schemes
+    - .build
+  image: ${DOCKER_REGISTRY}/hs-conan-${ENVIRONMENT}:${IMAGE_VER}
+
+build:windows: 
+  extends:
+  tags:
+    - windows-docker
+  extends:
+    - .versions
+    - .build
+  image: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
 
 upload:
   stage: package
