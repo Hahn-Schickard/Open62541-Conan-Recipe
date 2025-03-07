@@ -23,7 +23,7 @@ variables:
   stage: build
   tags:
     - conan
-   before_script:
+  before_script:
     - conan profile detect --force
   script:
     - > 
