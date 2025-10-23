@@ -2,9 +2,9 @@ sources:
   "1.4.14":
     url: "https://github.com/open62541/open62541/archive/v1.4.14.tar.gz"
     sha256: "0a0a8830e4e5f720e901579f826c788fdbc3d49f44a9515ab15a06e877b59416"
-  "1.3.15":
-    url: "https://github.com/open62541/open62541/archive/v1.3.15.tar.gz"
-    sha256: "1f71c1a57eb98b2cf3c8f92ee9efcc7e3139932a97546a2bc8dffcfb7f1b0fd9"
+  "1.3.16":
+    url: "https://github.com/open62541/open62541/archive/v1.3.16.tar.gz"
+    sha256: "fa485ada02196b19126f7ba2b7bdc6890571a651f4d0ce811a6b09a31e7ade41"
 patches:
   "1.4.14":
     - patch_file: "patches/0001-disable-sanitizers-1_4_13.patch"
@@ -19,7 +19,7 @@ patches:
     - patch_file: "patches/0010-use-external-mdnsd_1_4_13.patch"
       patch_description: "Consume mdnsd as external dependency provided by Conan"
       patch_type: "conan"
-  "1.3.15":
-    - patch_file: "patches/0001-disable-sanitizers-1_3_15.patch"
+  "1.3.16":
+    - patch_file: "patches/0001-disable-sanitizers-1_3_x.patch"
       patch_description: "Disable static code analysis"
       patch_type: "conan"
