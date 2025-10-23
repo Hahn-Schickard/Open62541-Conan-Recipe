@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index c18a457aa..f35558821 100644
+index 91bf382fd..c36a7146f 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -749,23 +735,7 @@ file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/src_generated")
+@@ -737,23 +737,7 @@ file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/src_generated")
  configure_file(include/open62541/config.h.in ${PROJECT_BINARY_DIR}/src_generated/open62541/config.h)
  
  if(UA_ENABLE_DISCOVERY_MULTICAST)
@@ -27,7 +27,7 @@ index c18a457aa..f35558821 100644
  endif()
  
  # Exported headers
-@@ -942,19 +912,8 @@ if(UA_DEBUG_DUMP_PKGS)
+@@ -931,19 +915,8 @@ if(UA_DEBUG_DUMP_PKGS)
  endif()
  
  if(UA_ENABLE_DISCOVERY_MULTICAST)
@@ -45,20 +45,20 @@ index c18a457aa..f35558821 100644
 -         ${PROJECT_SOURCE_DIR}/deps/mdnsd/libmdnsd/sdtxt.c
 -         ${PROJECT_SOURCE_DIR}/deps/mdnsd/libmdnsd/mdnsd.c)
 +  set(lib_sources ${PROJECT_SOURCE_DIR}/src/server/ua_discovery_mdns.c
-+   ${lib_sources})
++  ${lib_sources})
  endif()
  
  if(UA_BUILD_FUZZING OR UA_BUILD_OSS_FUZZ)
-@@ -1361,6 +1320,14 @@ else()
+@@ -1356,6 +1329,14 @@ else()
  
      add_library(open62541 $<TARGET_OBJECTS:open62541-object> $<TARGET_OBJECTS:open62541-plugins>)
  
 +    if(UA_ENABLE_DISCOVERY_MULTICAST)
-+        target_include_directories(open62541-object PUBLIC ${mdnsd_INCLUDE_DIRS})
++      target_include_directories(open62541-object PUBLIC ${mdnsd_INCLUDE_DIRS})
 +    endif()
 +
 +    if(UA_ENABLE_DISCOVERY_MULTICAST)
-+        list(APPEND open62541_LIBRARIES mdnsd::mdnsd)
++      list(APPEND open62541_LIBRARIES mdnsd::mdnsd)
 +    endif()
 +
      if(UA_ENABLE_ENCRYPTION_LIBRESSL)
@@ -69,26 +69,26 @@ index b0031c732..154ba32cd 100644
 --- a/src/server/ua_discovery.h
 +++ b/src/server/ua_discovery.h
 @@ -44,7 +44,7 @@ typedef struct {
-
+ 
  #ifdef UA_ENABLE_DISCOVERY_MULTICAST
-
+ 
 -#include "mdnsd/libmdnsd/mdnsd.h"
 +#include "libmdnsd/mdnsd.h"
  #define UA_MAXMDNSRECVSOCKETS 8
-
+ 
  /**
 diff --git a/src/server/ua_discovery_mdns.c b/src/server/ua_discovery_mdns.c
-index c53abd4d3..33cb34c85 100644
+index 27a7adab6..725082eb8 100644
 --- a/src/server/ua_discovery_mdns.c
 +++ b/src/server/ua_discovery_mdns.c
 @@ -13,8 +13,8 @@
  #ifdef UA_ENABLE_DISCOVERY_MULTICAST
-
+ 
  #ifndef UA_ENABLE_AMALGAMATION
 -#include "mdnsd/libmdnsd/xht.h"
 -#include "mdnsd/libmdnsd/sdtxt.h"
 +#include "libmdnsd/xht.h"
 +#include "libmdnsd/sdtxt.h"
  #endif
-
+ 
  #include "../deps/mp_printf.h"
