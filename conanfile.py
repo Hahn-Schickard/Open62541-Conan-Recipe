@@ -161,11 +161,6 @@ class Open62541Conan(ConanFile):
         if Version(self.version) < "1.4.11.1" or self.settings.os != "Linux":
             del self.options.nodeset_loader
 
-        if self.options.json_support and not self.options.parsing:
-            self.options.parsing = True
-            self.output.warning(
-                "Overriding parsing option to True, since it is requires for JSON support")
-
     def configure(self):
         if self.options.shared:
             self.options.rm_safe("fPIC")
@@ -204,10 +199,13 @@ class Open62541Conan(ConanFile):
             raise ConanInvalidConfiguration(
                 "Open62541 requires subscription option")
 
-        if not self.options.discovery:
-            if self.options.discovery_semaphore:
-                raise ConanInvalidConfiguration(
-                    "Open62541 discovery sempahore option requires discovery option to be enabled")
+        if not self.options.discovery and self.options.discovery_semaphore:
+            raise ConanInvalidConfiguration(
+                "Open62541 discovery sempahore option requires discovery option to be enabled")
+
+        if self.options.json_support and not self.options.parsing:
+            raise ConanInvalidConfiguration(
+                "Open62541 json support option requires parsing option to be enabled")
 
         if self.settings.compiler == "clang" and Version(self.settings.compiler.version) == "9":
             raise ConanInvalidConfiguration(
