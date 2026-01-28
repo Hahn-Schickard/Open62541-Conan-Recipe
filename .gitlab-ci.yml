@@ -11,6 +11,11 @@ variables:
   IMAGE_VER: "6.5.1"
   PROJECT_NAME: "open62541"
 
+.versions:
+  parallel:
+    matrix:
+      - VERSION: ["1.3.16", "1.4.14"]
+
 .schemes:
   parallel:
     matrix:
@@ -44,11 +49,11 @@ build:linux:
   image: ${DOCKER_REGISTRY}/hs-conan-${ENVIRONMENT}:${IMAGE_VER}
 
 build:windows: 
+  stage: build
   tags:
     - windows-docker
-  parallel:
-    matrix:
-      - VERSION: ["1.3.16", "1.4.14"]
+  extends:
+    - .versions
   image: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
   before_script:
     - conan profile detect --force
@@ -70,9 +75,8 @@ upload:
   dependencies: []
   tags:
     - conan
-  parallel:
-    matrix:
-      - VERSION: ["1.3.16", "1.4.14"]
+  extends:
+    - .versions
   before_script:
     - conan remote add upload_repo ${CONAN_REMOTE}
     - conan profile detect --force
