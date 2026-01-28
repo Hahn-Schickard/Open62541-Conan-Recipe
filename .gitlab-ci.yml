@@ -64,7 +64,6 @@ build:windows:
      --build=missing 
      -s:h compiler.cppstd=17 
      -s:b compiler.cppstd=17 
-     -o open62541/*:shared=True
      -o open62541/*:cpp_compatible=True
      -o open62541/*:multithreading=Threadsafe
      -o open62541/*:parsing=True 
