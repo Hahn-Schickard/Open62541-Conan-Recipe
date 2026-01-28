@@ -70,8 +70,9 @@ upload:
   dependencies: []
   tags:
     - conan
-  extends:
-    - .versions
+  parallel:
+    matrix:
+      - VERSION: ["1.3.16", "1.4.14"]
   before_script:
     - conan remote add upload_repo ${CONAN_REMOTE}
     - conan profile detect --force
