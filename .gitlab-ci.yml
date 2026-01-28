@@ -23,6 +23,7 @@ variables:
         ENVIRONMENT: ["debian-bullseye-slim", "debian-bookworm-slim", "fedora-latest"]
         THREAD_SAFE: ["None", "Threadsafe"]
         JSON: ["-o open62541/*:parsing=True -o open62541/*:json_support=True", ""]
+
 .build:
   stage: build
   tags:
@@ -36,9 +37,9 @@ variables:
      --build=missing 
      -s:h compiler.cppstd=17 
      -s:b compiler.cppstd=17 
-     -o shared=True
-     -o cpp_compatible=True
-     -o multithreading=${THREAD_SAFE}
+     -o open62541/*shared=True
+     -o open62541/*cpp_compatible=True
+     -o open62541/*multithreading=${THREAD_SAFE}
      ${JSON}
 
 build:linux: 
