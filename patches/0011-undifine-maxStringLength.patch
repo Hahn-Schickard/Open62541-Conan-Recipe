@@ -1,0 +1,14 @@
+diff --git a/src/ua_util.c b/src/ua_util.c
+index 148b85c2f..7aad1dd7f 100644
+--- a/src/ua_util.c
++++ b/src/ua_util.c
+@@ -14,6 +14,9 @@
+ #if defined(_WIN32)
+ #  include <winsock2.h>
+ #  include <iphlpapi.h>
++# ifdef maxStringLength
++#  undef maxStringLength
++# endif
+ #endif
+ #include <open62541/types_generated_handling.h>
+ #include <open62541/util.h>
