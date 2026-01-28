@@ -31,6 +31,8 @@ variables:
   before_script:
     - conan profile detect --force
   script:
+    - echo ${THREAD_SAFE}
+    - echo ${JSON}
     - > 
      conan create . 
      --version=${VERSION} 
