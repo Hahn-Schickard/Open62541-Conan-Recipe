@@ -31,8 +31,6 @@ variables:
   before_script:
     - conan profile detect --force
   script:
-    - echo ${THREAD_SAFE}
-    - echo ${JSON}
     - > 
      conan create . 
      --version=${VERSION} 
@@ -57,11 +55,21 @@ build:windows:
     - windows-docker
   extends:
     - .versions
-    - .build
   image: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
-  variables: 
-    THREAD_SAFE: "Threadsafe"
-    JSON: "-o open62541/*:parsing=True -o open62541/*:json_support=True"
+  before_script:
+    - conan profile detect --force
+  script:
+    - > 
+     conan create . 
+     --version=${VERSION} 
+     --build=missing 
+     -s:h compiler.cppstd=17 
+     -s:b compiler.cppstd=17 
+     -o open62541/*:shared=True
+     -o open62541/*:cpp_compatible=True
+     -o open62541/*:multithreading=Threadsafe
+     -o open62541/*:parsing=True 
+     -o open62541/*:json_support=True
 
 upload:
   stage: package
