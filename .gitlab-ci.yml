@@ -11,11 +11,6 @@ variables:
   IMAGE_VER: "6.5.1"
   PROJECT_NAME: "open62541"
 
-.versions:
-  parallel:
-    matrix:
-      - VERSION: ["1.3.16", "1.4.14"]
-
 .schemes:
   parallel:
     matrix:
@@ -44,17 +39,16 @@ variables:
 
 build:linux: 
   extends:
-  extends:
     - .schemes
     - .build
   image: ${DOCKER_REGISTRY}/hs-conan-${ENVIRONMENT}:${IMAGE_VER}
 
 build:windows: 
-  extends:
   tags:
     - windows-docker
-  extends:
-    - .versions
+  parallel:
+    matrix:
+      - VERSION: ["1.3.16", "1.4.14"]
   image: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
   before_script:
     - conan profile detect --force
