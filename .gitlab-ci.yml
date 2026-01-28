@@ -58,7 +58,7 @@ build:windows:
   image: ${DOCKER_REGISTRY}/hs-conan-windows-ltsc2019:${IMAGE_VER}
   variables: 
     THREAD_SAFE: "Threadsafe"
-    JSON: '-o &:parsing=True -o &:json_support=True'
+    JSON: "-o &:parsing='True' -o &:json_support='True'"
 
 upload:
   stage: package
