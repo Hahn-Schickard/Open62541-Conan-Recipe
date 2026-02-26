@@ -56,24 +56,6 @@ variables:
      -o open62541/*:multithreading=${THREAD_SAFE}
      ${JSON}
 
-.build:
-  stage: build
-  tags:
-    - conan
-  before_script:
-    - conan profile detect --force
-  script:
-    - > 
-     conan create . 
-     --version=${VERSION} 
-     --build=missing 
-     -s:h compiler.cppstd=17 
-     -s:b compiler.cppstd=17 
-     -o open62541/*:shared=True
-     -o open62541/*:cpp_compatible=True
-     -o open62541/*:multithreading=${THREAD_SAFE}
-     ${JSON}
-
 build:linux: 
   extends:
     - .linux-matrix
