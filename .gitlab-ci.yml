@@ -81,8 +81,7 @@ build:linux:
     # scary looking bash echo command to print out conan package options 
     - echo "*** Running conan configuration $(\
       [ "$SHARED" = "True" ] && echo "SHARED" || echo "STATIC"\
-      )$([ "$PLAIN" = "True" ] && echo "-PLAIN" || echo ""\
-      )$([ "$DBUS" = "True" ] && echo "-DBUS" || echo "" ) ***"
+      )echo "-$THREAD_SAFE") ***"
     - !reference [.conan-setup, before_script]
     
 build:windows: 
@@ -97,9 +96,7 @@ build:windows:
     # scary looking powershell echo command to print out conan package options
     - Write-Host ("*** Running conan configuration " +
       ($SHARED -replace '^True$', 'SHARED' -replace '^False$', 'STATIC') +
-      ($PLAIN  -replace '^True$', '-PLAIN'  -replace '^False$', '') +
-      ($DBUS   -replace '^True$', '-DBUS'   -replace '^False$', '') +
-      " ***")
+      "-$THREAD_SAFE" + " ***")
     - !reference [.conan-setup, before_script]
 
 .upload:
