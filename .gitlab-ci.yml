@@ -12,9 +12,10 @@ variables:
 
 .package-options: &package-options
   THREAD_SAFE: ["None", "Threadsafe"]
-  SHARED: ["True", "False"]
 
 .windows-matrix:
+  variables:
+    SHARED: "False"
   parallel:
     matrix:
       - <<: *version
@@ -25,6 +26,7 @@ variables:
     matrix:
       - <<: *version
         <<: *package-options
+        SHARED: ["True", "False"]
         JSON: ["-o open62541/*:parsing=True -o open62541/*:json_support=True", ""]
         ENVIRONMENT: [
           "debian-bullseye-slim",
