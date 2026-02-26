@@ -33,84 +33,32 @@ class Open62541Conan(ConanFile):
     options = {
         "fPIC": [True, False],
         "shared": [True, False],
-        # False: UA_ENABLE_HISTORIZING=Off
-        # True: UA_ENABLE_HISTORIZING=On
-        # Experimental: UA_ENABLE_HISTORIZING=On and UA_ENABLE_EXPERIMENTAL_HISTORIZING=On
         "historize": [True, False, "Experimental"],
         "logging_level": ["Fatal", "Error", "Warning", "Info", "Debug", "Trace"],
-        # False: UA_ENABLE_SUBSCRIPTIONS=Off
-        # True: UA_ENABLE_SUBSCRIPTIONS=On
-        # With Events: deprecated. Use 'events' instead
-        # events: UA_ENABLE_SUBSCRIPTIONS_EVENTS=On
-        # alarms,conditions,events: UA_ENABLE_SUBSCRIPTIONS_EVENTS=On and UA_ENABLE_SUBSCRIPTIONS_ALARMS_CONDITIONS=On
         "subscription": [True, False, "With Events", "events", "alarms,conditions,events"],
-        # False: UA_ENABLE_METHODCALLS=Off
-        # True: UA_ENABLE_METHODCALLS=Onn
         "methods": [True, False],
-        # False: UA_ENABLE_NODEMANAGEMENT=Off
-        # True: UA_ENABLE_NODEMANAGEMENT=On
         "dynamic_nodes": [True, False],
-        # False: UA_ENABLE_AMALGAMATION=Off
-        # True: UA_ENABLE_AMALGAMATION=On
         "single_header": [True, False],
-        # None: UA_MULTITHREADING=0
-        # Threadsafe: UA_MULTITHREADING=100
-        # Internal threads: UA_MULTITHREADING=200
         "multithreading": ["None", "Threadsafe", "Internal threads"],
-        # False: UA_ENABLE_IMMUTABLE_NODES=Off
-        # True: UA_ENABLE_IMMUTABLE_NODES=On
         "imutable_nodes": [True, False],
-        # False: UA_ENABLE_WEBSOCKET_SERVER=Off
-        # True: UA_ENABLE_WEBSOCKET_SERVER=On
         "web_socket": [True, False],
-        # False: UA_ENABLE_DISCOVERY=Off
-        # True: UA_ENABLE_DISCOVERY=On
-        # With Multicast: Deprecated. Use 'multicast' instead
-        # multicast: UA_ENABLE_DISCOVERY_MULTICAST=On
-        # semaphore: UA_ENABLE_DISCOVERY_SEMAPHORE=On
-        # multicast,semaphore: UA_ENABLE_DISCOVERY_MULTICAST=On and UA_ENABLE_DISCOVERY_SEMAPHORE=On
         "discovery": [True, False, "With Multicast", "multicast", "semaphore", "multicast,semaphore"],
         # Deprecated. Use discovery=semaphore instead
         "discovery_semaphore": [True, False],
-        # False: UA_ENABLE_QUERY=Off
-        # True: UA_ENABLE_QUERY=On
         "query": [True, False],
-        # False: UA_ENABLE_ENCRYPTION=Off
-        # openssl: UA_ENABLE_ENCRYPTION=On and UA_ENABLE_ENCRYPTION_OPENSSL=On
-        # mbedtls: UA_ENABLE_ENCRYPTION=On
-        # changed in 1.3.1 - UA_ENABLE_ENCRYPTION can be OFF, OPENSSL, MBEDTLS
         "encryption": [False, "openssl", "mbedtls"],
-        # False: UA_ENABLE_JSON_ENCODING=Off
-        # True: UA_ENABLE_JSON_ENCODING=On
         "json_support": [True, False],
-        # False: UA_ENABLE_PUBSUB=Off
-        # Simple: UA_ENABLE_PUBSUB=On
-        # Ethernet: UA_ENABLE_PUBSUB=On and UA_ENABLE_PUBSUB_ETH_UADP=On
-        # Ethernet_XDP: UA_ENABLE_PUBSUB=On and UA_ENABLE_PUBSUB_ETH_UADP_XDP=On
         "pub_sub": [False, "Simple", "Ethernet", "Ethernet_XDP"],
-        # False: UA_ENABLE_PUBSUB_ENCRYPTION=Off
-        # True: UA_ENABLE_PUBSUB_ENCRYPTION=On
         "pub_sub_encryption": [True, False],
-        # False: UA_ENABLE_DA=Off
-        # True: UA_ENABLE_DA=On
         "data_access": [True, False],
-        # False: UA_ENABLE_NODESET_COMPILER_DESCRIPTIONS=Off and UA_NAMESPACE_ZERO=options.namespace_zero
-        # True: UA_ENABLE_NODESET_COMPILER_DESCRIPTIONS=On and UA_NAMESPACE_ZERO=Full
         "compiled_nodeset_descriptions": [True, False],
-        # UA_NAMESPACE_ZERO=option.namespace_zero (only if compiled_nodeset_descriptions=False)
         "namespace_zero": ["MINIMAL", "REDUCED", "FULL"],
-        # UA_ENABLE_MICRO_EMB_DEV_PROFILE=embedded_profile
         "embedded_profile": [True, False],
-        # UA_ENABLE_TYPENAMES=typenames
         "typenames": [True, False],
-        # UA_ENABLE_HARDENING=hardening
         "hardening": [True, False],
-        # UA_COMPILE_AS_CXX=cpp_compatible
         "cpp_compatible": [True, False],
-        # UA_ENABLE_STATUSCODE_DESCRIPTIONS=readable_statuscodes
         "readable_statuscodes": [True, False],
         "parsing": [True, False],
-        # UA_ENABLE_NODESETLOADER=nodeset_loader
         "nodeset_loader": [True, False],
     }
     default_options = {
